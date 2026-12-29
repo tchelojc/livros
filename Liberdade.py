@@ -688,6 +688,11 @@ def render_book_opener():
         relatórios já processados pelo sistema FLUX-ON.
         """)
 
+@st.cache_resource(show_spinner=False)
+def _temas_guardados():
+    """Análise de temas já calculada, uma por texto, reaproveitada entre os cliques."""
+    return {}
+
 class QuantumBookReader:
     def __init__(self, analysis_data=None):
         self.analysis_data = analysis_data or {}
@@ -1527,11 +1532,14 @@ Forneça uma análise aprofundada do significado, importância e relações com 
             st.markdown(html, unsafe_allow_html=True)
     
     def _analyze_extended_themes(self, text):
-        return self._temas_em_cache(text)
+        guardado = _temas_guardados()
+        if text not in guardado:
+            if len(guardado) >= 20000:
+                guardado.clear()
+            guardado[text] = self._calcular_temas(text)
+        return dict(guardado[text])
 
-    @st.cache_data(show_spinner=False, max_entries=2000)
-    def _temas_em_cache(_self, text):
-        self = _self
+    def _calcular_temas(self, text):
         text_lower = text.lower()
         words = re.findall(r'\b\w+\b', text_lower)
         total_words = len(words)
