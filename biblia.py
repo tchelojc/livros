@@ -215,6 +215,146 @@ st.markdown("""
     .focus-effect:hover {
         box-shadow: 0 0 25px rgba(157, 78, 221, 0.4);
     }
+
+    /* ===== ALMAFLUXO | LEITURA CONFORTÁVEL ===== */
+    :root { color-scheme: light; }
+    html, body, [data-testid="stAppViewContainer"], .stApp,
+    [data-testid="stMain"], section.main, .main {
+        background: #f4f6fb !important;
+        color: #243247 !important;
+        font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+    }
+    [data-testid="stHeader"] { background: rgba(244,246,251,.96) !important; }
+    [data-testid="stMainBlockContainer"] {
+        max-width: 1500px !important;
+        padding-top: 2rem !important;
+        padding-bottom: 4rem !important;
+    }
+    /* Texto padrão, rótulos e conteúdo */
+    [data-testid="stMarkdownContainer"], [data-testid="stMarkdownContainer"] p,
+    [data-testid="stMarkdownContainer"] li, [data-testid="stMarkdownContainer"] span,
+    .stText, label, [data-testid="stCaptionContainer"] {
+        color: #263449 !important;
+    }
+    h1, h2, h3, h4, h5, h6 {
+        color: #172b4d !important;
+        text-shadow: none !important;
+        font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+        line-height: 1.3 !important;
+    }
+    h1 {
+        background: none !important;
+        -webkit-text-fill-color: #172b4d !important;
+        border-bottom: 2px solid #d7deea !important;
+        padding-bottom: .65rem !important;
+    }
+    /* Página lateral */
+    [data-testid="stSidebar"], [data-testid="stSidebar"] > div {
+        background: #e9eef6 !important;
+        border-right: 1px solid #d5deeb !important;
+    }
+    [data-testid="stSidebar"] * { color: #263449 !important; }
+    /* Área de leitura: papel claro, contraste alto e largura confortável */
+    .text-container {
+        background: #fffdf8 !important;
+        color: #202b3a !important;
+        padding: clamp(22px, 4vw, 52px) !important;
+        border: 1px solid #e3dfd5 !important;
+        border-radius: 14px !important;
+        box-shadow: 0 8px 28px rgba(31,45,61,.09) !important;
+        line-height: 1.85 !important;
+        font-size: 18px !important;
+        max-height: min(74vh, 900px) !important;
+        overflow-y: auto !important;
+        font-family: Georgia, "Times New Roman", serif !important;
+        overflow-wrap: anywhere !important;
+    }
+    .text-container, .text-container * {
+        color: #202b3a !important;
+        text-shadow: none !important;
+    }
+    .text-container h1, .text-container h2, .text-container h3 {
+        color: #172b4d !important;
+        margin-top: 1.4em !important;
+    }
+    .text-container p { margin: 0 0 1.15em !important; }
+    .highlight {
+        background: #fff0b8 !important; color: #493600 !important;
+        border-bottom: 2px solid #d9a600 !important;
+    }
+    .highlight-important {
+        background: #ffe0dc !important; color: #7a2118 !important;
+        border-bottom: 2px solid #d95b4b !important;
+    }
+    .user-highlight {
+        background: #dceeff !important; color: #123b63 !important;
+        border-bottom: 2px solid #4b91cf !important;
+    }
+    /* Cards e métricas */
+    .metric-card, [data-testid="stMetric"], [data-testid="stExpander"] {
+        background: #ffffff !important;
+        color: #263449 !important;
+        border: 1px solid #dce3ed !important;
+        border-radius: 12px !important;
+        box-shadow: 0 3px 14px rgba(31,45,61,.06) !important;
+    }
+    [data-testid="stMetric"] * { color: #263449 !important; }
+    /* Campos e seletores */
+    input, textarea, [data-baseweb="select"] > div,
+    [data-testid="stNumberInput"] input, [data-testid="stTextInput"] input {
+        background: #ffffff !important;
+        color: #1f2d3d !important;
+        border-color: #b9c6d8 !important;
+        -webkit-text-fill-color: #1f2d3d !important;
+    }
+    input::placeholder, textarea::placeholder { color: #68778b !important; opacity: 1 !important; }
+    [data-testid="stWidgetLabel"] *, [data-testid="stRadio"] label,
+    [data-testid="stCheckbox"] label { color: #263449 !important; }
+    /* Botões: contraste e foco visível */
+    .stButton > button, button[kind="secondary"] {
+        background: #ffffff !important; color: #20324b !important;
+        border: 1px solid #b9c6d8 !important; border-radius: 9px !important;
+        font-weight: 600 !important; min-height: 42px !important;
+    }
+    .stButton > button:hover {
+        background: #eaf1fb !important; border-color: #5279ad !important;
+        color: #142b4a !important;
+    }
+    button:focus-visible, input:focus-visible, textarea:focus-visible {
+        outline: 3px solid #4b91cf !important; outline-offset: 2px !important;
+    }
+    /* Abas e navegação */
+    .stTabs [data-baseweb="tab-list"] { gap: 6px !important; border-bottom: 1px solid #d5deea !important; }
+    .stTabs [data-baseweb="tab"] {
+        background: #e8edf5 !important; color: #34445b !important;
+        border-radius: 9px 9px 0 0 !important; border: 1px solid #d5deea !important;
+        min-height: 44px !important;
+    }
+    .stTabs [data-baseweb="tab"] * { color: #34445b !important; }
+    .stTabs [aria-selected="true"] {
+        background: #ffffff !important; border-bottom: 3px solid #3974b9 !important;
+    }
+    .stTabs [aria-selected="true"] * { color: #173b67 !important; font-weight: 700 !important; }
+    .nav-button {
+        background: #315f91 !important; color: #ffffff !important;
+        box-shadow: 0 3px 9px rgba(35,75,120,.16) !important;
+    }
+    .nav-button:hover { background: #244b76 !important; color: #fff !important; }
+    /* Tabelas e avisos */
+    [data-testid="stDataFrame"], [data-testid="stTable"] {
+        background: #ffffff !important; color: #263449 !important;
+    }
+    [data-testid="stAlert"] { border-radius: 10px !important; }
+    /* Barra de rolagem */
+    *::-webkit-scrollbar { width: 10px; height: 10px; }
+    *::-webkit-scrollbar-track { background: #e8edf4; }
+    *::-webkit-scrollbar-thumb { background: #aab8ca; border-radius: 8px; }
+    *::-webkit-scrollbar-thumb:hover { background: #7f91a8; }
+    @media (max-width: 768px) {
+        .text-container { font-size: 17px !important; padding: 20px !important; max-height: 72vh !important; }
+        [data-testid="stMainBlockContainer"] { padding: 1rem !important; }
+    }
+
 </style>
 """, unsafe_allow_html=True)
 
