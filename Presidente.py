@@ -677,8 +677,8 @@ def render_book_opener():
         </div>
         """, unsafe_allow_html=True)
         
-        if st.button("📊 Carregar Análise Existente", use_container_width=True, key="load_existing"):
-            st.session_state.book_loaded = True
+        st.button("📊 Carregar Análise Existente", use_container_width=True, key="load_existing",
+                  on_click=lambda: st.session_state.update(book_loaded=True))
         
         st.button("🆕 Analisar Novo Livro (Em Breve)", use_container_width=True, disabled=True)
         
@@ -1527,6 +1527,11 @@ Forneça uma análise aprofundada do significado, importância e relações com 
             st.markdown(html, unsafe_allow_html=True)
     
     def _analyze_extended_themes(self, text):
+        return self._temas_em_cache(text)
+
+    @st.cache_data(show_spinner=False, max_entries=2000)
+    def _temas_em_cache(_self, text):
+        self = _self
         text_lower = text.lower()
         words = re.findall(r'\b\w+\b', text_lower)
         total_words = len(words)
@@ -1720,7 +1725,10 @@ Forneça uma análise aprofundada do significado, importância e relações com 
             st.error("⏰ Timeout na conexão com a API. Verifique sua internet.")
             return self._fallback_analysis(prompt)
             
-        except requests.exceptions.HTTPError as e:
+        except requests.exceptions.RequestException as e:
+            if getattr(e, "response", None) is None:
+                st.warning("🌐 Sem conexão com a API. Usando análise local.")
+                return self._fallback_analysis(prompt)
             if e.response.status_code == 401:
                 st.error("🔐 Erro de autenticação. Verifique sua chave API.")
             elif e.response.status_code == 429:
